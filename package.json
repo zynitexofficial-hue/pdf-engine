@@ -1,0 +1,72 @@
+{
+  "name": "@zynitex/pdf-engine",
+  "version": "0.1.0",
+  "description": "ZynPDF — Zynitex PDF Engine: declarative, JSON-driven PDF generation on PDFKit.",
+  "license": "MIT",
+  "author": "Zynitex",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./schema.json": "./schemas/zynpdf-1.0.schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "schema": "tsx scripts/generate-schema.ts",
+    "lint": "eslint src tests",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "bwip-js": "^4.11.4",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4",
+    "svg-to-pdfkit": "^0.1.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@types/pdfkit": "^0.17.7",
+    "@types/qrcode": "^1.5.6",
+    "@types/svg-to-pdfkit": "^0.1.5",
+    "eslint": "^10.16.0",
+    "pdfjs-dist": "^6.5.438",
+    "prettier": "^3.10.2",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "packageManager": "pnpm@10.33.4"
+}
