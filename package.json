@@ -1,5 +1,5 @@
 {
-  "name": "@zynitex/pdf-engine",
+  "name": "zynitex-pdf-engine",
   "version": "1.0.0",
   "description": "ZynPDF — Zynitex PDF Engine: typed, JSON-driven PDF generation on PDFKit.",
   "license": "MIT",

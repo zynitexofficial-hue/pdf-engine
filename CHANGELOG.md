@@ -11,7 +11,7 @@ First stable release.
 - `renderCustomPdf(definition, data?, outputPath | { outputPath, allowFiles, onWarning })` returns the PDF as a `Buffer`.
 - `CustomDocDefinition` and a type for every block (`BlockOf<"table">` …). Every definition is validated at runtime with
   readable errors, and unknown keys are rejected.
-- JSON Schema at `@zynitex/pdf-engine/schema.json`, for editor autocomplete in `.json` templates (`$schema` is allowed).
+- JSON Schema at `zynitex-pdf-engine/schema.json`, for editor autocomplete in `.json` templates (`$schema` is allowed).
 - Typed placeholder helpers (`currency("grand", "EUR", 2)`, `number`, `date` …) with an ISO currency code type.
 - Ships as both ESM and CommonJS, with type declarations. Requires Node.js 22 or later.
 

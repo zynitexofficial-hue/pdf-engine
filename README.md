@@ -1,7 +1,7 @@
 # ZynPDF — Zynitex PDF Engine
 
-[![npm](https://img.shields.io/npm/v/@zynitex/pdf-engine)](https://www.npmjs.com/package/@zynitex/pdf-engine)
-[![license](https://img.shields.io/npm/l/@zynitex/pdf-engine)](LICENSE)
+[![npm](https://img.shields.io/npm/v/zynitex-pdf-engine)](https://www.npmjs.com/package/zynitex-pdf-engine)
+[![license](https://img.shields.io/npm/l/zynitex-pdf-engine)](LICENSE)
 
 Typed, JSON-driven PDF generation for Node.js, built on PDFKit. Describe the document as JSON (or typed TypeScript), pass your
 data, and get a PDF back. No browser, no external services.
@@ -11,7 +11,7 @@ Good for invoices, payslips, receipts (including thermal rolls), reports, certif
 ## Install
 
 ```bash
-npm install @zynitex/pdf-engine
+npm install zynitex-pdf-engine
 ```
 
 Requires Node.js 22 or later. Works with both `import` and `require`, and ships its own TypeScript types.
@@ -19,7 +19,7 @@ Requires Node.js 22 or later. Works with both `import` and `require`, and ships 
 ## Quick start
 
 ```ts
-import { renderCustomPdf, type CustomDocDefinition } from "@zynitex/pdf-engine";
+import { renderCustomPdf, type CustomDocDefinition } from "zynitex-pdf-engine";
 
 const invoice: CustomDocDefinition = {
   pageSize: "A4",
@@ -65,7 +65,7 @@ An invalid definition throws an `Error` that lists every problem with its path, 
 
 - In TypeScript, type a template as `CustomDocDefinition`. Typos and wrong values are compile errors, and every prop has hover docs.
   `BlockOf<"table">` and the other exported types help when building templates in code.
-- Templates stored as `.json` get editor autocomplete through `"$schema": "node_modules/@zynitex/pdf-engine/schemas/document.schema.json"`.
+- Templates stored as `.json` get editor autocomplete through `"$schema": "node_modules/zynitex-pdf-engine/schemas/document.schema.json"`.
 - At runtime every definition is validated first, and unknown keys are rejected, so JSON from users is safe to pass in.
 
 ### Typed placeholders
@@ -75,7 +75,7 @@ Build placeholders with the typed helpers instead. They return exactly the same 
 autocomplete them:
 
 ```ts
-import { currency, datetime, number, field } from "@zynitex/pdf-engine";
+import { currency, datetime, number, field } from "zynitex-pdf-engine";
 
 { type: "text", text: currency("grand", "EUR", 2) }          // "{{grand | currency:EUR:2}}"
 { type: "text", text: `Total: ${number("total", 2)}` }
