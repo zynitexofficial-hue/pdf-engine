@@ -12,11 +12,12 @@ export async function parsePdf(bytes: Uint8Array): Promise<ParsedPdf> {
   const pages = [];
   for (let i = 1; i <= doc.numPages; i++) {
     const page = await doc.getPage(i);
-    const [, , w, h] = page.view as [number, number, number, number];
+    const [x0, y0, x1, y1] = page.view as [number, number, number, number];
+    const [w, h] = [x1 - x0, y1 - y0];
     const tc = await page.getTextContent();
     const items = (tc.items as { str: string; transform: number[] }[])
       .filter((it) => it.str.trim() !== "")
-      .map((it) => ({ str: it.str, x: it.transform[4]!, y: h - it.transform[5]! }));
+      .map((it) => ({ str: it.str, x: it.transform[4]!, y: y1 - it.transform[5]! }));
     pages.push({ width: w, height: h, text: items.map((i) => i.str).join("\n"), items });
   }
   const meta = await doc.getMetadata();
