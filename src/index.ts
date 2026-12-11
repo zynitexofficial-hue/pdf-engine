@@ -1,29 +1,40 @@
-export { createEngine, createPDF, Engine, DEFAULT_LIMITS } from "./engine/engine.js";
-export type {
-  EngineConfig,
-  EngineLimits,
-  GenerateInput,
-  GenerateOptions,
-  StreamResult,
-} from "./engine/engine.js";
-export type { GenerateResult } from "./engine/result.js";
-export type { Inspection, InspectedRegion } from "./engine/inspect.js";
-export { findRegions, regionsAt } from "./engine/lookup.js";
-export { ZynPDFError } from "./errors/index.js";
-export type { Diagnostic, ErrorCode } from "./errors/index.js";
-export type {
-  ComponentNode,
-  Condition,
-  DocumentTemplate,
-  LayoutProps,
-  PaginationProps,
-  Style,
-  Theme,
-} from "./schema/document.js";
-export type { Block, CompiledNode, ComponentDefinition, Content, LayoutContext } from "./components/types.js";
-export type { Painter } from "./layout/painter.js";
-export type { DrawOp, PlanPage, Region, RenderPlan } from "./layout/plan.js";
-export type { Formatter, FormatContext } from "./compiler/formatters.js";
-export type { FontFamily, FontSource } from "./fonts/fonts.js";
-export type { ResolvedStyle } from "./styles/resolve.js";
-export type { JsonComponent } from "./compiler/compile.js";
+import { writeFile } from "node:fs/promises";
+import { z } from "zod";
+import { render } from "./render.js";
+import { DocSchema, type CustomDocDefinition } from "./schema.js";
+
+export * from "./schema.js";
+export { FORMATTERS } from "./template.js";
+export * from "./format.js";
+
+export interface RenderOptions {
+  /** Also write the PDF to this path. */
+  outputPath?: string;
+  /**
+   * Let image `src` and font paths read local files. Off by default because templates may come
+   * from users; turn it on only for templates you wrote.
+   */
+  allowFiles?: boolean;
+  /** Called for problems that do not stop rendering, such as an image replaced by its placeholder. */
+  onWarning?: (message: string) => void;
+}
+
+/**
+ * Render a document to PDF bytes. The definition is validated first, so JSON from users is safe to
+ * pass. The third argument may be an output path or options.
+ */
+export async function renderCustomPdf(
+  def: CustomDocDefinition,
+  data: unknown = {},
+  options: string | RenderOptions = {},
+): Promise<Buffer> {
+  const opts = typeof options === "string" ? { outputPath: options } : options;
+  const parsed = DocSchema.safeParse(def);
+  if (!parsed.success) throw new Error(`Invalid document definition:\n${z.prettifyError(parsed.error)}`);
+  const pdf = await render(parsed.data, data, opts.allowFiles ?? false, opts.onWarning ?? (() => {}));
+  if (opts.outputPath) await writeFile(opts.outputPath, pdf);
+  return pdf;
+}
+
+/** JSON Schema for document definitions, for editor autocomplete in .json template files. */
+export const jsonSchema = () => z.toJSONSchema(DocSchema, { unrepresentable: "any" });

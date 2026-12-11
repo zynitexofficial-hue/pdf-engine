@@ -1,9 +1,28 @@
 {
   "name": "@zynitex/pdf-engine",
-  "version": "0.1.0",
-  "description": "ZynPDF — Zynitex PDF Engine: declarative, JSON-driven PDF generation on PDFKit.",
+  "version": "1.0.0",
+  "description": "ZynPDF — Zynitex PDF Engine: typed, JSON-driven PDF generation on PDFKit.",
   "license": "MIT",
   "author": "Zynitex",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zynitexofficial-hue/pdf-engine.git"
+  },
+  "homepage": "https://github.com/zynitexofficial-hue/pdf-engine#readme",
+  "bugs": {
+    "url": "https://github.com/zynitexofficial-hue/pdf-engine/issues"
+  },
+  "keywords": [
+    "pdf",
+    "pdf-generation",
+    "pdfkit",
+    "json",
+    "template",
+    "invoice",
+    "receipt",
+    "report",
+    "typescript"
+  ],
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -19,7 +38,7 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./schema.json": "./schemas/zynpdf-1.0.schema.json",
+    "./schema.json": "./schemas/document.schema.json",
     "./package.json": "./package.json"
   },
   "files": [
@@ -38,8 +57,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "schema": "tsx scripts/generate-schema.ts",
-    "lint": "eslint src tests",
-    "format": "prettier --write ."
+    "lint": "eslint src tests examples",
+    "format": "prettier --write .",
+    "prepublishOnly": "pnpm typecheck && pnpm lint && pnpm test && pnpm schema && pnpm build"
   },
   "dependencies": {
     "bwip-js": "^4.11.4",
@@ -50,6 +70,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource/noto-sans": "^5.3.1",
     "@types/node": "^26.6.11",
     "@types/pdfkit": "^0.17.7",
     "@types/qrcode": "^1.5.6",
@@ -68,5 +89,8 @@
       "esbuild"
     ]
   },
-  "packageManager": "pnpm@10.33.4"
+  "packageManager": "pnpm@10.33.4",
+  "publishConfig": {
+    "access": "public"
+  }
 }
